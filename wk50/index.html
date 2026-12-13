@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026年集采-管理周例会--WK50</title>
+  <style>
+    html, body { margin: 0; width: 100%; height: 100%; background: #fff; overflow: hidden; }
+    body { display: flex; align-items: center; justify-content: center; }
+    .slide { display: none; width: auto; height: auto; max-width: 100vw; max-height: 100vh; object-fit: contain; object-position: center center; image-rendering: auto; background: #fff; }
+    .slide.active { display: block; }
+    .page-indicator { position: fixed; right: 18px; bottom: 14px; z-index: 10; color: #111; font: 14px Arial, sans-serif; background: rgba(255,255,255,.78); border: 1px solid rgba(0,0,0,.12); padding: 6px 10px; border-radius: 999px; user-select: none; }
+  </style>
+</head>
+<body>
+  <img class="slide active" src="./slides/slide-1.png" alt="Slide 1" />
+  <img class="slide" src="./slides/slide-2.png" alt="Slide 2" />
+  <img class="slide" src="./slides/slide-3.png" alt="Slide 3" />
+  <img class="slide" src="./slides/slide-4.png" alt="Slide 4" />
+  <img class="slide" src="./slides/slide-5.png" alt="Slide 5" />
+  <img class="slide" src="./slides/slide-6.png" alt="Slide 6" />
+  <img class="slide" src="./slides/slide-7.png" alt="Slide 7" />
+  <div class="page-indicator" id="pageIndicator"></div>
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const pageIndicator = document.getElementById("pageIndicator");
+    let index = 0;
+    function showSlide(nextIndex) {
+      slides[index].classList.remove("active");
+      index = Math.max(0, Math.min(nextIndex, slides.length - 1));
+      slides[index].classList.add("active");
+      pageIndicator.textContent = `${index + 1} / ${slides.length}`;
+    }
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight" || event.key === " ") showSlide(index + 1);
+      if (event.key === "ArrowLeft") showSlide(index - 1);
+      if (event.key === "Home") showSlide(0);
+      if (event.key === "End") showSlide(slides.length - 1);
+    });
+    document.addEventListener("click", () => showSlide(index + 1));
+    showSlide(0);
+  </script>
+</body>
+</html>
